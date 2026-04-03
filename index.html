@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SC Goals Checklist — 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--bg4:#22272e;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
+  --green:#3fb950;--green-bg:rgba(63,185,80,0.12);
+  --amber:#d29922;--red:#f85149;--blue:#58a6ff;
+  --purple:#a371f7;--radius:8px;--radius-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+.header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 28px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0;gap:16px;flex-wrap:wrap}
+.page-title{font-size:18px;font-weight:600}.page-title span{color:var(--green)}
+.logo-text{font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:.05em;margin-right:10px}
+.header-right{display:flex;align-items:center;gap:20px}
+.sync-row{display:flex;align-items:center;gap:6px}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s}
+.sync-dot.saving{background:var(--amber);animation:pulse 1s infinite}
+.sync-dot.saved{background:var(--green)}.sync-dot.error{background:var(--red)}
+.sync-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.stats-row{display:flex;gap:24px}
+.stat{text-align:right}.stat-val{font-size:20px;font-weight:600;line-height:1}
+.stat-lbl{font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.qtab-bar{display:flex;margin-top:10px;border-top:1px solid var(--border)}
+.qtab{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;padding:10px 22px;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;transition:all .15s;letter-spacing:.04em;position:relative;top:1px;background:none;border-top:none;border-left:none;border-right:none}
+.qtab:hover{color:var(--text2)}.qtab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.qtab-pct{font-size:10px;margin-left:5px;opacity:.6}
+.main{padding:24px 28px 60px;max-width:1400px;margin:0 auto}
+.summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px}
+.sum-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.sum-lbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sum-val{font-size:22px;font-weight:600}
+.regions-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.regions-wrap{grid-template-columns:1fr}}
+.region-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.region-head{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--border)}
+.region-pill{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.07em}
+.pill-west{background:rgba(88,166,255,.08);color:var(--blue);border:1px solid rgba(88,166,255,.2)}
+.pill-east{background:rgba(63,185,80,.08);color:var(--green);border:1px solid rgba(63,185,80,.2)}
+.region-divider{flex:1;height:1px;background:var(--border)}
+.region-prog-txt{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)}
+.sc-tab-bar{display:flex;border-bottom:1px solid var(--border);background:var(--bg3)}
+.sc-tab-btn{flex:1;padding:10px 4px;text-align:center;font-size:11px;font-weight:500;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sc-tab-btn:hover{color:var(--text2)}.sc-tab-btn.active{color:var(--text);border-bottom-color:var(--purple)}
+.sc-tab-initials{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;background:var(--bg4);color:var(--text2);transition:all .15s}
+.sc-tab-btn.active .sc-tab-initials{background:rgba(163,113,247,.15);color:var(--purple)}
+.sc-mini-bar{width:28px;height:2px;border-radius:1px;background:var(--border2);overflow:hidden}
+.sc-mini-fill{height:100%;border-radius:1px;transition:width .3s}
+.sc-content{padding:16px 18px}
+.sc-prog-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sc-prog-bar{flex:1;height:4px;border-radius:2px;background:var(--border2);overflow:hidden}
+.sc-prog-fill{height:100%;border-radius:2px;transition:width .4s}
+.sc-prog-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);min-width:36px;text-align:right}
+.cat-block{margin-bottom:14px}
+.cat-head{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:0 0 7px;border-bottom:1px solid var(--border);margin-bottom:2px}
+.goal-row{display:flex;align-items:flex-start;gap:10px;padding:7px 6px;border-radius:var(--radius);cursor:pointer;transition:background .1s}
+.goal-row:hover{background:var(--bg3)}
+.chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk.done{background:var(--green);border-color:var(--green)}
+.chk svg{display:none}.chk.done svg{display:block}
+.goal-txt{font-size:13px;color:var(--text);flex:1;line-height:1.45;transition:color .15s}
+.goal-txt.done{color:var(--text3);text-decoration:line-through}
+.note-icon{font-size:11px;color:var(--text3);flex-shrink:0;margin-top:2px;opacity:0;transition:opacity .15s;cursor:pointer}
+.goal-row:hover .note-icon{opacity:1}.note-icon.has-note{opacity:1;color:var(--amber)}
+.note-drawer{display:none;padding:4px 6px 8px 34px}
+.note-drawer.open{display:block}
+.note-textarea{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 10px;resize:none;outline:none;min-height:52px;transition:border-color .15s;line-height:1.5}
+.note-textarea:focus{border-color:rgba(163,113,247,.4)}
+.note-textarea::placeholder{color:var(--text3)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 16px;font-size:13px;color:var(--text);z-index:500;opacity:0;transform:translateY(6px);transition:all .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.spinner{width:28px;height:28px;border:2px solid var(--border2);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-state{text-align:center;padding:80px 20px;color:var(--text3)}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:baseline">
+      <span class="logo-text">ServiceNow</span>
+      <span class="page-title">SC Goals <span>Checklist</span></span>
+      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-left:10px">2026</span>
+    </div>
+    <div class="header-right">
+      <div class="sync-row">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span class="sync-label" id="sync-label">loading</span>
+      </div>
+      <div class="stats-row" id="header-stats"></div>
+    </div>
+  </div>
+  <div class="qtab-bar" id="qtab-bar"></div>
+</div>
+<div class="main" id="main"><div class="loading-state"><div class="spinner"></div>Loading tracker…</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const BIN_ID='69cfff6a856a682189f88ba6';
+const API_KEY='$2a$10$5Cmk.Nm1w9FDZYnYVcKiPOaN/tmHtKuP42s6Az.9y8FnjbYbZif0.';
+const BIN_URL='https://api.jsonbin.io/v3/b/'+BIN_ID;
+const QUARTERS=[{id:'q2',label:'Q2',full:'Q2 2026',months:'Apr–Jun'},{id:'q3',label:'Q3',full:'Q3 2026',months:'Jul–Sep'},{id:'q4',label:'Q4',full:'Q4 2026',months:'Oct–Dec'}];
+const REGIONS=[{label:'West',cls:'west',scs:[{id:'mo',name:'Mo Jawaid',initials:'MJ'},{id:'marcus',name:'Marcus Lam',initials:'ML'}]},{label:'East',cls:'east',scs:[{id:'mia',name:'Mia Frado',initials:'MF'},{id:'geena',name:'Geena Regan',initials:'GR'},{id:'suhaib',name:'Suhaib Hussain',initials:'SH'}]}];
+const ALL_SCS=REGIONS.flatMap(r=>r.scs);
+const GOALS=[
+  {id:'g1',cat:'CRM & Pipeline Hygiene',text:'Tech wins updated weekly by Thu EOD'},
+  {id:'g2',cat:'CRM & Pipeline Hygiene',text:'One Tech Win per opp; BU assignments current'},
+  {id:'g3',cat:'CRM & Pipeline Hygiene',text:'Deals >$50k & NNACV deals have Tech Win = Yes'},
+  {id:'g4',cat:'CRM & Pipeline Hygiene',text:'Engagements logged weekly in CRM'},
+  {id:'g5',cat:'CRM & Pipeline Hygiene',text:'"Expect" stage deals have complete Tech Win data'},
+  {id:'g6',cat:'Customer Engagement',text:'1 customer-facing workshop per quarter (led or co-led)'},
+  {id:'g7',cat:'Customer Engagement',text:'Account plans updated: roadmaps, tech landscape, FinServ strategy in top 3 accounts'},
+  {id:'g8',cat:'Customer Engagement',text:'Top 3 accounts have regular check-ins (CBR or office hours)'},
+  {id:'g9',cat:'Customer Engagement',text:'3 customer meetings with Sophia per quarter'},
+  {id:'g10',cat:'AI & Platform Adoption',text:'Deliver Now Assist demos in customer conversations'},
+  {id:'g11',cat:'AI & Platform Adoption',text:'Provide AI overviews to customers'},
+  {id:'g12',cat:'AI & Platform Adoption',text:'Document & share personal AI tool usage for desk management'},
+  {id:'g13',cat:'AI & Platform Adoption',text:'1 pipeline gen motion per quarter (workshop/webinar/engagement)'},
+  {id:'g14',cat:'Networking & Mentorship',text:'Actively grow your internal & external network'},
+  {id:'g15',cat:'Networking & Mentorship',text:'Connect with mentorship pair — Group 1: Marcus · Suhaib · Mia'},
+  {id:'g16',cat:'Networking & Mentorship',text:'Connect with mentorship pair — Group 2: Nick · Geena · Mo'},
+  {id:'g17',cat:'Networking & Mentorship',text:'Schedule regular 1:1s within your mentorship group'},
+];
+const CATS=['CRM & Pipeline Hygiene','Customer Engagement','AI & Platform Adoption','Networking & Mentorship'];
+const CAT_ICONS={'CRM & Pipeline Hygiene':'📋','Customer Engagement':'🤝','AI & Platform Adoption':'⚡','Networking & Mentorship':'🌐'};
+
+let appState={},activeQ='q2',activeSC={},saveTimer=null,toastTimer=null;
+
+function qState(q){if(!appState[q])appState[q]={};return appState[q]}
+function scState(q,id){const s=qState(q);if(!s[id]){s[id]={};GOALS.forEach(g=>{s[id][g.id]={done:false,note:''}})}return s[id]}
+function getCell(q,id,gId){const sc=scState(q,id);if(!sc[gId])sc[gId]={done:false,note:''};return sc[gId]}
+function ensureAll(){QUARTERS.forEach(q=>ALL_SCS.forEach(sc=>scState(q.id,sc.id)))}
+function scProg(q,id){const sc=scState(q,id);const done=GOALS.filter(g=>sc[g.id]&&sc[g.id].done).length;return{done,total:GOALS.length,pct:Math.round(done/GOALS.length*100)}}
+function teamProg(q){let done=0,total=0;ALL_SCS.forEach(sc=>{const p=scProg(q,sc.id);done+=p.done;total+=p.total});return{done,total,pct:total?Math.round(done/total*100):0}}
+function progColor(pct){return pct>=75?'#3fb950':pct>=40?'#d29922':'#f85149'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function setSyncState(s,m){const d=document.getElementById('sync-dot'),l=document.getElementById('sync-label');if(d)d.className='sync-dot '+s;if(l)l.textContent=m}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+
+async function loadFromBin(){
+  setSyncState('saving','loading…');
+  try{
+    const res=await fetch(BIN_URL+'/latest',{headers:{'X-Master-Key':API_KEY}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.record&&data.record.appState)appState=data.record.appState;
+    if(data.record&&data.record.activeQ)activeQ=data.record.activeQ;
+    ensureAll();setSyncState('saved','live');renderPage();
+  }catch(e){
+    console.error('Load error:',e);setSyncState('error','load error');
+    ensureAll();renderPage();showToast('Could not load — check connection');
+  }
+}
+
+function scheduleSave(){
+  setSyncState('saving','saving…');
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{
+      const res=await fetch(BIN_URL,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':API_KEY},body:JSON.stringify({appState,activeQ})});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      setSyncState('saved','saved ✓');setTimeout(()=>setSyncState('saved','live'),2000);
+    }catch(e){console.error('Save error:',e);setSyncState('error','save failed');showToast('Save failed')}
+  },800);
+}
+
+function renderPage(){renderQTabs();renderHeaderStats();renderMain()}
+
+function renderQTabs(){
+  document.getElementById('qtab-bar').innerHTML=QUARTERS.map(q=>{
+    const p=teamProg(q.id);
+    return`<button class="qtab ${q.id===activeQ?'active':''}" onclick="switchQ('${q.id}')">${q.label}<span class="qtab-pct">${p.total?p.pct+'%':''}</span></button>`;
+  }).join('');
+}
+
+function renderHeaderStats(){
+  const p=teamProg(activeQ),at100=ALL_SCS.filter(sc=>scProg(activeQ,sc.id).pct===100).length;
+  const q=QUARTERS.find(q=>q.id===activeQ);
+  document.getElementById('header-stats').innerHTML=`
+    <div class="stat"><div class="stat-val" style="color:${progColor(p.pct)}">${p.pct}%</div><div class="stat-lbl">${q.full}</div></div>
+    <div class="stat"><div class="stat-val">${p.done}<span style="font-size:14px;color:var(--text3)">/${p.total}</span></div><div class="stat-lbl">goals done</div></div>
+    <div class="stat"><div class="stat-val">${at100}</div><div class="stat-lbl">at 100%</div></div>`;
+}
+
+function renderMain(){
+  const p=teamProg(activeQ),at100=ALL_SCS.filter(sc=>scProg(activeQ,sc.id).pct===100).length;
+  let html=`<div class="summary-strip">
+    <div class="sum-card"><div class="sum-lbl">Team completion</div><div class="sum-val" style="color:${progColor(p.pct)}">${p.pct}%</div></div>
+    <div class="sum-card"><div class="sum-lbl">Goals done</div><div class="sum-val">${p.done}<span style="font-size:15px;color:var(--text3)"> / ${p.total}</span></div></div>
+    <div class="sum-card"><div class="sum-lbl">SCs at 100%</div><div class="sum-val">${at100}<span style="font-size:14px;color:var(--text3)"> / ${ALL_SCS.length}</span></div></div>`;
+  ALL_SCS.forEach(sc=>{const sp=scProg(activeQ,sc.id);html+=`<div class="sum-card"><div class="sum-lbl">${sc.name.split(' ')[0]}</div><div class="sum-val" style="font-size:18px;color:${progColor(sp.pct)}">${sp.pct}%</div></div>`;});
+  html+=`</div><div class="regions-wrap">`;
+  REGIONS.forEach((region,ri)=>{
+    const defaultSC=activeSC[ri]||region.scs[0].id;activeSC[ri]=defaultSC;
+    let rD=0,rT=0;region.scs.forEach(sc=>{const p=scProg(activeQ,sc.id);rD+=p.done;rT+=p.total});
+    const rPct=rT?Math.round(rD/rT*100):0;
+    html+=`<div class="region-card">
+      <div class="region-head"><span class="region-pill pill-${region.cls}">${region.label}</span><div class="region-divider"></div><span class="region-prog-txt" id="rprog-${ri}">${rD}/${rT} · ${rPct}%</span></div>
+      <div class="sc-tab-bar">`;
+    region.scs.forEach(sc=>{
+      const sp=scProg(activeQ,sc.id);const isA=sc.id===defaultSC;
+      html+=`<button class="sc-tab-btn ${isA?'active':''}" onclick="selectSC(${ri},'${sc.id}')">
+        <div class="sc-tab-initials">${sc.initials}</div>
+        <span>${sc.name.split(' ')[0]}</span>
+        <div class="sc-mini-bar"><div class="sc-mini-fill" id="smf-${sc.id}" style="width:${sp.pct}%;background:${progColor(sp.pct)}"></div></div>
+      </button>`;
+    });
+    html+=`</div><div class="sc-content" id="sc-content-${ri}">${buildSCContent(ri,defaultSC)}</div></div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('main').innerHTML=html;
+}
+
+function buildSCContent(ri,scId){
+  const sp=scProg(activeQ,scId);
+  let html=`<div class="sc-prog-row"><div class="sc-prog-bar"><div class="sc-prog-fill" id="spf-${scId}" style="width:${sp.pct}%;background:${progColor(sp.pct)}"></div></div><div class="sc-prog-pct" id="spp-${scId}">${sp.done}/${sp.total}</div></div>`;
+  CATS.forEach(cat=>{
+    html+=`<div class="cat-block"><div class="cat-head"><span>${CAT_ICONS[cat]}</span>${cat}</div>`;
+    GOALS.filter(g=>g.cat===cat).forEach(goal=>{
+      const cell=getCell(activeQ,scId,goal.id);const hasNote=!!(cell.note&&cell.note.trim());
+      html+=`<div class="goal-row" onclick="toggleGoal('${scId}','${goal.id}',${ri})">
+        <div class="chk ${cell.done?'done':''}" id="chk-${scId}-${goal.id}"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.2 5.7L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="goal-txt ${cell.done?'done':''}" id="gtxt-${scId}-${goal.id}">${esc(goal.text)}</div>
+        <div class="note-icon ${hasNote?'has-note':''}" id="ni-${scId}-${goal.id}" onclick="event.stopPropagation();toggleNote('${scId}','${goal.id}')">📝</div>
+      </div>
+      <div class="note-drawer ${hasNote?'open':''}" id="nd-${scId}-${goal.id}">
+        <textarea class="note-textarea" placeholder="Add a note…" rows="2" onclick="event.stopPropagation()" onchange="saveNote('${scId}','${goal.id}',this.value)" onblur="saveNote('${scId}','${goal.id}',this.value)">${esc(cell.note||'')}</textarea>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  return html;
+}
+
+function switchQ(q){activeQ=q;scheduleSave();renderPage();window.scrollTo({top:0,behavior:'smooth'})}
+
+function selectSC(ri,scId){
+  activeSC[ri]=scId;
+  const region=REGIONS[ri];
+  const tabBar=document.querySelectorAll('.sc-tab-bar')[ri];
+  if(tabBar)tabBar.querySelectorAll('.sc-tab-btn').forEach((b,i)=>b.classList.toggle('active',region.scs[i].id===scId));
+  const el=document.getElementById('sc-content-'+ri);
+  if(el)el.innerHTML=buildSCContent(ri,scId);
+}
+
+function toggleGoal(scId,gId,ri){
+  const cell=getCell(activeQ,scId,gId);cell.done=!cell.done;cell.updatedAt=new Date().toISOString().slice(0,10);
+  const chk=document.getElementById('chk-'+scId+'-'+gId);
+  const gtxt=document.getElementById('gtxt-'+scId+'-'+gId);
+  if(chk)chk.className='chk '+(cell.done?'done':'');
+  if(gtxt)gtxt.className='goal-txt '+(cell.done?'done':'');
+  if(cell.done){const nd=document.getElementById('nd-'+scId+'-'+gId);if(nd)nd.classList.add('open')}
+  scheduleSave();renderHeaderStats();renderQTabs();updateRegionProg(ri,scId);
+  showToast(cell.done?'Goal marked complete ✓':'Goal unmarked');
+}
+
+function toggleNote(scId,gId){const nd=document.getElementById('nd-'+scId+'-'+gId);if(nd)nd.classList.toggle('open')}
+
+function saveNote(scId,gId,val){
+  const cell=getCell(activeQ,scId,gId);cell.note=val;
+  const ni=document.getElementById('ni-'+scId+'-'+gId);
+  if(ni)ni.className='note-icon '+(val.trim()?'has-note':'');
+  scheduleSave();
+}
+
+function updateRegionProg(ri,changedScId){
+  const region=REGIONS[ri];
+  let rD=0,rT=0;
+  region.scs.forEach(sc=>{const p=scProg(activeQ,sc.id);rD+=p.done;rT+=p.total;
+    const fill=document.getElementById('smf-'+sc.id);
+    if(fill){fill.style.width=p.pct+'%';fill.style.background=progColor(p.pct)}
+  });
+  const rProg=document.getElementById('rprog-'+ri);
+  if(rProg)rProg.textContent=rD+'/'+rT+' · '+(rT?Math.round(rD/rT*100):0)+'%';
+  const sp=scProg(activeQ,changedScId);
+  const spf=document.getElementById('spf-'+changedScId);const spp=document.getElementById('spp-'+changedScId);
+  if(spf){spf.style.width=sp.pct+'%';spf.style.background=progColor(sp.pct)}
+  if(spp)spp.textContent=sp.done+'/'+sp.total;
+  const tp=teamProg(activeQ);
+  const sumCards=document.querySelectorAll('.sum-card');
+  if(sumCards[0])sumCards[0].querySelector('.sum-val').textContent=tp.pct+'%';
+  if(sumCards[1])sumCards[1].querySelector('.sum-val').innerHTML=tp.done+'<span style="font-size:15px;color:var(--text3)"> / '+tp.total+'</span>';
+  const at100=ALL_SCS.filter(sc=>scProg(activeQ,sc.id).pct===100).length;
+  if(sumCards[2])sumCards[2].querySelector('.sum-val').innerHTML=at100+'<span style="font-size:14px;color:var(--text3)"> / '+ALL_SCS.length+'</span>';
+  ALL_SCS.forEach((sc,i)=>{const sp=scProg(activeQ,sc.id);const card=sumCards[3+i];if(card){const v=card.querySelector('.sum-val');if(v){v.textContent=sp.pct+'%';v.style.color=progColor(sp.pct)}}});
+}
+
+loadFromBin();
+</script>
+</body>
+</html>
